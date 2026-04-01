@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package sentinelflow.eventing.v1;
+
+import "common/v1/common.proto";
+
+option go_package = "github.com/sentinelflow/proto/gen/go/eventing/v1;eventingv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.eventing.v1";
+option csharp_namespace = "SentinelFlow.Eventing.V1";
+
+message CloudEventEnvelope {
+  string specversion = 1;
+  string id = 2;
+  string source = 3;
+  string type = 4;
+  string subject = 5;
+  string time = 6;
+  string datacontenttype = 7;
+  sentinelflow.common.v1.TenantContext tenant = 8;
+  bytes data = 9;
+}
+
+message IdempotencyRecord {
+  string event_id = 1;
+  string dedupe_key = 2;
+  string processed_at = 3;
+}
+
+message AckRequest {
+  string event_id = 1;
+  string consumer = 2;
+}
+
+message AckResponse {
+  bool accepted = 1;
+  string message = 2;
+}
+
+service EventAcknowledger {
+  rpc Ack(AckRequest) returns (AckResponse);
+}
+

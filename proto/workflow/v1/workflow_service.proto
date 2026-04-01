@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package sentinelflow.workflow.v1;
+
+import "common/v1/common.proto";
+
+option go_package = "github.com/sentinelflow/proto/gen/go/workflow/v1;workflowv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.workflow.v1";
+option csharp_namespace = "SentinelFlow.Workflow.V1";
+
+message CaseRecord {
+  string case_id = 1;
+  string ticket_id = 2;
+  string title = 3;
+  string priority = 4;
+  string status = 5;
+  string assignee = 6;
+  string correlation_id = 7;
+}
+
+message TaskRecord {
+  string task_id = 1;
+  string case_id = 2;
+  string type = 3;
+  string status = 4;
+  string assignee = 5;
+  string due_at = 6;
+  string correlation_id = 7;
+}
+
+message CreateCaseRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string ticket_id = 2;
+  string title = 3;
+  string priority = 4;
+  string route_to = 5;
+}
+
+message CreateTaskRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string case_id = 2;
+  string type = 3;
+  string assignee = 4;
+  string due_at = 5;
+}
+
+message RequestApprovalRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string case_id = 2;
+  string task_id = 3;
+  string approver = 4;
+  string reason = 5;
+}
+
+message EscalateCaseRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string case_id = 2;
+  string escalation_target = 3;
+  string reason = 4;
+}
+
+message ListCasesRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  sentinelflow.common.v1.PageRequest page = 2;
+}
+
+message ListCasesResponse {
+  repeated CaseRecord items = 1;
+  sentinelflow.common.v1.PageResponse page = 2;
+}
+
+message ListTasksRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  sentinelflow.common.v1.PageRequest page = 2;
+}
+
+message ListTasksResponse {
+  repeated TaskRecord items = 1;
+  sentinelflow.common.v1.PageResponse page = 2;
+}
+
+service WorkflowService {
+  rpc CreateCase(CreateCaseRequest) returns (CaseRecord);
+  rpc CreateTask(CreateTaskRequest) returns (TaskRecord);
+  rpc RequestApproval(RequestApprovalRequest) returns (TaskRecord);
+  rpc EscalateCase(EscalateCaseRequest) returns (CaseRecord);
+  rpc ListCases(ListCasesRequest) returns (ListCasesResponse);
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+}
+

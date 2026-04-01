@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package sentinelflow.common.v1;
+
+option go_package = "github.com/sentinelflow/proto/gen/go/common/v1;commonv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.common.v1";
+option csharp_namespace = "SentinelFlow.Common.V1";
+
+message TenantContext {
+  string tenant_id = 1;
+  string correlation_id = 2;
+  string traceparent = 3;
+  string tracestate = 4;
+}
+
+message Principal {
+  string subject = 1;
+  string email = 2;
+  string display_name = 3;
+  repeated string roles = 4;
+}
+
+message RequestMetadata {
+  TenantContext tenant = 1;
+  Principal principal = 2;
+  string request_id = 3;
+}
+
+message PageRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message PageResponse {
+  string next_page_token = 1;
+  int64 total_size = 2;
+}
+
+message TimestampRange {
+  string from_time = 1;
+  string to_time = 2;
+}
+
+message ResourceRef {
+  string resource_type = 1;
+  string resource_id = 2;
+}
+
+message Status {
+  string code = 1;
+  string message = 2;
+}
+

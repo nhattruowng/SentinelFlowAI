@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package sentinelflow.common.v1;
+
+option go_package = "github.com/sentinelflow/proto/gen/go/common/v1;commonv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.common.v1";
+option csharp_namespace = "SentinelFlow.Common.V1";
+
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  enum ServingStatus {
+    SERVING_STATUS_UNSPECIFIED = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+  }
+
+  ServingStatus status = 1;
+  string version = 2;
+}
+
+service HealthService {
+  rpc Check(HealthCheckRequest) returns (HealthCheckResponse);
+}
+

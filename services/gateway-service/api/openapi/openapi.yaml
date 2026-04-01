@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: SentinelFlow Gateway API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8081
+paths:
+  /health/live:
+    get:
+      summary: Liveness probe
+      responses:
+        "200":
+          description: OK
+  /health/ready:
+    get:
+      summary: Readiness probe
+      responses:
+        "200":
+          description: Ready
+  /api/v1/auth/me:
+    get:
+      summary: Current principal profile
+      responses:
+        "200":
+          description: Principal profile
+  /api/v1/dashboard/summary:
+    get:
+      summary: Dashboard summary
+      responses:
+        "200":
+          description: Summary payload
+  /api/v1/cases:
+    get:
+      summary: List cases
+      responses:
+        "200":
+          description: Case list
+  /api/v1/cases/{caseId}:
+    get:
+      summary: Get case detail
+      parameters:
+        - in: path
+          name: caseId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Case detail
+  /api/v1/tasks:
+    get:
+      summary: List tasks
+      responses:
+        "200":
+          description: Task list
+  /api/v1/tasks/{taskId}/approve:
+    post:
+      summary: Approve task
+      parameters:
+        - in: path
+          name: taskId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Approved task
+  /api/v1/audit:
+    get:
+      summary: List audit events
+      responses:
+        "200":
+          description: Audit list
+  /api/v1/tickets/ingest:
+    post:
+      summary: Ingest normalized ticket payload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "202":
+          description: Accepted
+  /api/v1/stream:
+    get:
+      summary: Realtime stream placeholder
+      responses:
+        "200":
+          description: Stream transport metadata

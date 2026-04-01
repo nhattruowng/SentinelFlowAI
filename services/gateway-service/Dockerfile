@@ -1,3 +1,18 @@
-# TODO: replace with multi-stage Go build once module scaffold is generated.
+FROM golang:1.26-alpine AS builder
+
+WORKDIR /src
+COPY go.mod ./
+COPY cmd ./cmd
+COPY internal ./internal
+
+RUN go build -o /bin/gateway-service ./cmd/server
+
 FROM alpine:3.21
-CMD ["sh", "-c", "echo gateway-service scaffold placeholder"]
+
+WORKDIR /app
+COPY --from=builder /bin/gateway-service /app/gateway-service
+COPY api/openapi /app/api/openapi
+
+EXPOSE 8081
+
+CMD ["/app/gateway-service"]

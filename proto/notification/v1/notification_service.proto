@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package sentinelflow.notification.v1;
+
+import "common/v1/common.proto";
+
+option go_package = "github.com/sentinelflow/proto/gen/go/notification/v1;notificationv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.notification.v1";
+option csharp_namespace = "SentinelFlow.Notification.V1";
+
+message NotificationPayload {
+  string template = 1;
+  string channel = 2;
+  repeated string recipients = 3;
+  map<string, string> variables = 4;
+}
+
+message DispatchNotificationRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  NotificationPayload payload = 2;
+}
+
+message DispatchNotificationResponse {
+  string request_id = 1;
+  string status = 2;
+}
+
+message PreviewTemplateRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  NotificationPayload payload = 2;
+}
+
+message PreviewTemplateResponse {
+  string rendered_subject = 1;
+  string rendered_body = 2;
+}
+
+service NotificationService {
+  rpc DispatchNotification(DispatchNotificationRequest) returns (DispatchNotificationResponse);
+  rpc PreviewTemplate(PreviewTemplateRequest) returns (PreviewTemplateResponse);
+}
+

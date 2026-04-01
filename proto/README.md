@@ -18,3 +18,16 @@ Quy uoc:
 - java package: `com.sentinelflow.<domain>.v1`
 - csharp namespace: `SentinelFlow.<Domain>.V1`
 - python package: `sentinelflow.<domain>.v1`
+
+Generate code:
+
+- PowerShell: `./scripts/generate-proto.ps1`
+- Shell: `./scripts/generate-proto.sh`
+- Clean + generate: `./scripts/generate-proto.ps1 -Clean` hoac `./scripts/generate-proto.sh --clean`
+
+Output targets:
+
+- `gen/go`
+- `gen/java`
+- `gen/csharp`
+- `gen/python`

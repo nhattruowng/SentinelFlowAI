@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package sentinelflow.ai.v1;
+
+import "common/v1/common.proto";
+
+option go_package = "github.com/sentinelflow/proto/gen/go/ai/v1;aiv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.ai.v1";
+option csharp_namespace = "SentinelFlow.AI.V1";
+
+message TicketInput {
+  string ticket_id = 1;
+  string title = 2;
+  string description = 3;
+  string priority = 4;
+  string channel = 5;
+  string customer_tier = 6;
+  map<string, string> metadata = 7;
+}
+
+message SummarizeTicketRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  TicketInput ticket = 2;
+}
+
+message SummarizeTicketResponse {
+  string summary = 1;
+  double confidence = 2;
+  string model = 3;
+}
+
+message ClassifyTicketRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  TicketInput ticket = 2;
+}
+
+message ClassifyTicketResponse {
+  string category = 1;
+  string urgency = 2;
+  string sentiment = 3;
+  double confidence = 4;
+  string model = 5;
+}
+
+message EstimateRiskRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  TicketInput ticket = 2;
+}
+
+message EstimateRiskResponse {
+  double risk_score = 1;
+  repeated string risk_flags = 2;
+  double confidence = 3;
+  string model = 4;
+}
+
+message GenerateSuggestedActionsRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  TicketInput ticket = 2;
+}
+
+message SuggestedAction {
+  string action = 1;
+  string target = 2;
+  string reason = 3;
+}
+
+message GenerateSuggestedActionsResponse {
+  repeated SuggestedAction actions = 1;
+  double confidence = 2;
+  string model = 3;
+}
+
+service AIBrainService {
+  rpc SummarizeTicket(SummarizeTicketRequest) returns (SummarizeTicketResponse);
+  rpc ClassifyTicket(ClassifyTicketRequest) returns (ClassifyTicketResponse);
+  rpc EstimateRisk(EstimateRiskRequest) returns (EstimateRiskResponse);
+  rpc GenerateSuggestedActions(GenerateSuggestedActionsRequest) returns (GenerateSuggestedActionsResponse);
+}
+

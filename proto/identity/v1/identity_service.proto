@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package sentinelflow.identity.v1;
+
+import "common/v1/common.proto";
+
+option go_package = "github.com/sentinelflow/proto/gen/go/identity/v1;identityv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.identity.v1";
+option csharp_namespace = "SentinelFlow.Identity.V1";
+
+message CheckPermissionRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string permission = 2;
+  sentinelflow.common.v1.ResourceRef resource = 3;
+}
+
+message CheckPermissionResponse {
+  bool allowed = 1;
+  string decision_reason = 2;
+}
+
+message GetUserProfileRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string subject = 2;
+}
+
+message UserProfile {
+  string subject = 1;
+  string email = 2;
+  string display_name = 3;
+  string tenant_id = 4;
+  repeated string roles = 5;
+}
+
+message ListTenantRolesRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+}
+
+message Role {
+  string role_id = 1;
+  string name = 2;
+  string description = 3;
+  repeated string permissions = 4;
+}
+
+message ListTenantRolesResponse {
+  repeated Role roles = 1;
+}
+
+service IdentityService {
+  rpc CheckPermission(CheckPermissionRequest) returns (CheckPermissionResponse);
+  rpc GetUserProfile(GetUserProfileRequest) returns (UserProfile);
+  rpc ListTenantRoles(ListTenantRolesRequest) returns (ListTenantRolesResponse);
+}
+

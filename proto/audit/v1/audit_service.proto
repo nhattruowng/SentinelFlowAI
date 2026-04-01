@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package sentinelflow.audit.v1;
+
+import "common/v1/common.proto";
+
+option go_package = "github.com/sentinelflow/proto/gen/go/audit/v1;auditv1";
+option java_multiple_files = true;
+option java_package = "com.sentinelflow.audit.v1";
+option csharp_namespace = "SentinelFlow.Audit.V1";
+
+message AuditEvent {
+  string audit_id = 1;
+  string action = 2;
+  string resource_type = 3;
+  string resource_id = 4;
+  string actor = 5;
+  string correlation_id = 6;
+  string created_at = 7;
+}
+
+message ListAuditEventsRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  sentinelflow.common.v1.TimestampRange range = 2;
+  sentinelflow.common.v1.PageRequest page = 3;
+}
+
+message ListAuditEventsResponse {
+  repeated AuditEvent items = 1;
+  sentinelflow.common.v1.PageResponse page = 2;
+}
+
+message GetResourceTimelineRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  sentinelflow.common.v1.ResourceRef resource = 2;
+}
+
+message GetResourceTimelineResponse {
+  repeated AuditEvent items = 1;
+}
+
+message ExportAuditRequest {
+  sentinelflow.common.v1.RequestMetadata metadata = 1;
+  string format = 2;
+}
+
+message ExportAuditResponse {
+  string export_job_id = 1;
+  string status = 2;
+}
+
+service AuditService {
+  rpc ListAuditEvents(ListAuditEventsRequest) returns (ListAuditEventsResponse);
+  rpc GetResourceTimeline(GetResourceTimelineRequest) returns (GetResourceTimelineResponse);
+  rpc ExportAudit(ExportAuditRequest) returns (ExportAuditResponse);
+}
+
