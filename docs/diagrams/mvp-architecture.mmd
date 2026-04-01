@@ -1,0 +1,15 @@
+flowchart LR
+  FE["frontend-dashboard"] --> GW["gateway-service"]
+  EXT["external ticket source"] --> ES["event-stream-service"]
+  GW --> ES
+  ES --> BUS["NATS JetStream"]
+  BUS --> ORCH["agent-orchestrator-service"]
+  ORCH --> AI["ai-brain-service"]
+  ORCH --> POL["rules-policy-service"]
+  ORCH --> WF["workflow-service"]
+  WF --> BUS
+  BUS --> NOTI["notification-service"]
+  BUS --> AUD["audit-service"]
+  GW --> ID["identity-service"]
+  GW --> WF
+  GW --> AUD
