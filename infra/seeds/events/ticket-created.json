@@ -1,0 +1,16 @@
+{
+  "specversion": "1.0",
+  "id": "evt-demo-ticket-001",
+  "source": "demo.seed",
+  "type": "sf.ticket.created.v1",
+  "subject": "tenant/demo/ticket/TCK-001",
+  "datacontenttype": "application/json",
+  "data": {
+    "tenant_id": "tenant-demo",
+    "ticket_id": "TCK-001",
+    "priority": "P1",
+    "channel": "email",
+    "title": "Payment deducted but transaction failed",
+    "description": "Customer reports money deducted but order not confirmed."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "ORCHESTRATOR_TICKETS",
+  "stream_name": "SF_TICKETS",
+  "filter_subject": "sf.ticket.*.v1",
+  "ack_policy": "explicit",
+  "deliver_policy": "all"
+}

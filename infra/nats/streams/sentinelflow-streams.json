@@ -1,0 +1,28 @@
+{
+  "streams": [
+    {
+      "name": "SF_TICKETS",
+      "subjects": ["sf.ticket.*.v1"],
+      "retention": "limits",
+      "storage": "file"
+    },
+    {
+      "name": "SF_WORKFLOW",
+      "subjects": ["sf.workflow.*.v1"],
+      "retention": "limits",
+      "storage": "file"
+    },
+    {
+      "name": "SF_NOTIFICATION",
+      "subjects": ["sf.notification.*.v1"],
+      "retention": "limits",
+      "storage": "file"
+    },
+    {
+      "name": "SF_AUDIT",
+      "subjects": ["sf.>"],
+      "retention": "limits",
+      "storage": "file"
+    }
+  ]
+}

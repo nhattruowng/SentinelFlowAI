@@ -1,0 +1,8 @@
+CREATE DATABASE identity_db;
+CREATE DATABASE ingest_db;
+CREATE DATABASE ai_db;
+CREATE DATABASE orchestrator_db;
+CREATE DATABASE policy_db;
+CREATE DATABASE workflow_db;
+CREATE DATABASE notify_db;
+CREATE DATABASE audit_db;
